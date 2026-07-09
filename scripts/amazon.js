@@ -76,6 +76,13 @@ button.addEventListener('click', () => {
   });
   }
 
-    console.log(cart);
+  let cartQuantity = 0;
+
+  cart.forEach((Item) => {
+   cartQuantity += Item.quantity;
+  });
+
+  document.querySelector('.js-cart-quantity') .innerHTML = cartQuantity;
+
   });
   });
