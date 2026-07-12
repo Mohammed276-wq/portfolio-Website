@@ -80,9 +80,16 @@ filteredProducts.forEach((product) => {
 });
 
 if (filteredProducts.length === 0) {
+  // Escape HTML characters so search text is always
+  // displayed as plain text, never run as code.
+  const safeQuery = searchQuery
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
   productsHTML = `
     <div class="no-results-message">
-      No products matched your search for "${searchQuery}".
+      No products matched your search for "${safeQuery}".
       <a class="link-primary" href="amazon.html">Show all products</a>
     </div>
   `;

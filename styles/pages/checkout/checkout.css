@@ -230,3 +230,8 @@
 .is-editing-quantity .update-quantity-link {
   display: none;
 }
+
+.empty-cart-message {
+  font-size: 17px;
+  margin-top: 10px;
+}

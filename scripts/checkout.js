@@ -110,6 +110,15 @@ function renderOrderSummary() {
     `;
   });
 
+  if (cart.length === 0) {
+    cartSummaryHTML = `
+      <div class="empty-cart-message">
+        Your cart is empty.
+        <a class="link-primary" href="amazon.html">Continue shopping</a>
+      </div>
+    `;
+  }
+
   document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
   document.querySelectorAll('.js-delete-link').forEach((link) => {
@@ -179,8 +188,10 @@ function renderCheckoutHeader() {
     cartQuantity += cartItem.quantity;
   });
 
+  const itemWord = cartQuantity === 1 ? 'item' : 'items';
+
   document.querySelector('.js-return-to-home-link')
-    .innerHTML = `${cartQuantity} items`;
+    .innerHTML = `${cartQuantity} ${itemWord}`;
 }
 
 function renderPaymentSummary() {
