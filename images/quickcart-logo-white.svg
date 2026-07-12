@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50">
+  <text x="4" y="34" font-family="Roboto, Arial, sans-serif" font-size="28" font-weight="700">
+    <tspan fill="#ffffff">Quick</tspan><tspan fill="#00c9a7">Cart</tspan>
+  </text>
+  <path d="M8 40 q 60 10 150 0" stroke="#00c9a7" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

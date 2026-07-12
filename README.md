@@ -1,9 +1,10 @@
-# Amazon Clone — E-Commerce Website
+# QuickCart — E-Commerce Website
 
-A fully interactive e-commerce website inspired by Amazon, built with
-**HTML, CSS, and vanilla JavaScript** — no frameworks.
+A fully interactive online store built with **HTML, CSS, and vanilla
+JavaScript** — no frameworks. The shopping flow (cart, checkout,
+orders, tracking) is inspired by leading e-commerce sites.
 
-**Live demo:** https://mohammed276-wq.github.io/portfolio-Website/
+**Live demo:** https://mohammed276-wq.github.io/amazon-clone-ecommerce-/
 
 ## Features
 
@@ -47,7 +48,7 @@ python3 -m http.server 8000
 
 | Page | Description |
 | --- | --- |
-| `amazon.html` | Product catalog with search and add-to-cart |
+| `index.html` | Product catalog with search and add-to-cart |
 | `checkout.html` | Cart review, delivery options, and order placement |
 | `orders.html` | Order history with buy-again and tracking links |
 | `tracking.html` | Live delivery progress for a specific package |

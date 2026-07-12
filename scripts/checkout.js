@@ -114,7 +114,7 @@ function renderOrderSummary() {
     cartSummaryHTML = `
       <div class="empty-cart-message">
         Your cart is empty.
-        <a class="link-primary" href="amazon.html">Continue shopping</a>
+        <a class="link-primary" href="index.html">Continue shopping</a>
       </div>
     `;
   }

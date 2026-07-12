@@ -2,7 +2,7 @@ import {cart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {setupSearch} from './shared/search.js';
 
-// If the URL has a search query (amazon.html?search=...),
+// If the URL has a search query (index.html?search=...),
 // only show products that match it.
 const url = new URL(window.location.href);
 const searchQuery = url.searchParams.get('search');
@@ -90,7 +90,7 @@ if (filteredProducts.length === 0) {
   productsHTML = `
     <div class="no-results-message">
       No products matched your search for "${safeQuery}".
-      <a class="link-primary" href="amazon.html">Show all products</a>
+      <a class="link-primary" href="index.html">Show all products</a>
     </div>
   `;
 }
