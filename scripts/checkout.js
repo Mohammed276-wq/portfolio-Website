@@ -1,4 +1,5 @@
-import {cart, removeFromCart, updateDeliveryOption} from '../data/cart.js';
+import {cart, removeFromCart, updateQuantity, updateDeliveryOption}
+  from '../data/cart.js';
 import {products} from '../data/products.js';
 import {deliveryOptions, getDeliveryOption, getDeliveryDateString}
   from '../data/deliveryOptions.js';
@@ -59,7 +60,7 @@ function renderOrderSummary() {
     const dateString = getDeliveryDateString(deliveryOption);
 
     cartSummaryHTML += `
-    <div class="cart-item-container">
+    <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
       <div class="delivery-date">
         Delivery date: ${dateString}
       </div>
@@ -79,8 +80,16 @@ function renderOrderSummary() {
             <span>
               Quantity: <span class="quantity-label">${cartItem.quantity}</span>
             </span>
-            <span class="update-quantity-link link-primary">
+            <span class="update-quantity-link link-primary js-update-link"
+              data-product-id="${matchingProduct.id}">
               Update
+            </span>
+            <input class="quantity-input js-quantity-input-${matchingProduct.id}"
+              type="number" min="1" max="999" value="${cartItem.quantity}"
+              data-product-id="${matchingProduct.id}">
+            <span class="save-quantity-link link-primary js-save-link"
+              data-product-id="${matchingProduct.id}">
+              Save
             </span>
             <span class="delete-quantity-link link-primary js-delete-link"
               data-product-id="${matchingProduct.id}">
@@ -109,6 +118,45 @@ function renderOrderSummary() {
       renderOrderSummary();
       renderCheckoutHeader();
       renderPaymentSummary();
+    });
+  });
+
+  document.querySelectorAll('.js-update-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const container = document.querySelector(
+        `.js-cart-item-container-${link.dataset.productId}`
+      );
+      container.classList.add('is-editing-quantity');
+    });
+  });
+
+  function saveNewQuantity(productId) {
+    const input = document.querySelector(`.js-quantity-input-${productId}`);
+    const newQuantity = Number(input.value);
+
+    if (newQuantity < 1 || newQuantity > 999) {
+      alert('Quantity must be between 1 and 999');
+      return;
+    }
+
+    updateQuantity(productId, newQuantity);
+
+    renderOrderSummary();
+    renderCheckoutHeader();
+    renderPaymentSummary();
+  }
+
+  document.querySelectorAll('.js-save-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      saveNewQuantity(link.dataset.productId);
+    });
+  });
+
+  document.querySelectorAll('.quantity-input').forEach((input) => {
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        saveNewQuantity(input.dataset.productId);
+      }
     });
   });
 
