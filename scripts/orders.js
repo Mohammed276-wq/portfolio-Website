@@ -1,6 +1,7 @@
 import {orders} from '../data/orders.js';
 import {products} from '../data/products.js';
 import {cart, addToCart} from '../data/cart.js';
+import {setupSearch} from './shared/search.js';
 
 function getProduct(productId) {
   let matchingProduct;
@@ -132,3 +133,4 @@ function renderOrders() {
 
 renderOrders();
 updateCartQuantity();
+setupSearch();

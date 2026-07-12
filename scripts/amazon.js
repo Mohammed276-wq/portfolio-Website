@@ -1,10 +1,34 @@
 import {cart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
+import {setupSearch} from './shared/search.js';
+
+// If the URL has a search query (amazon.html?search=...),
+// only show products that match it.
+const url = new URL(window.location.href);
+const searchQuery = url.searchParams.get('search');
+
+let filteredProducts = products;
+
+if (searchQuery) {
+  const query = searchQuery.toLowerCase();
+
+  filteredProducts = products.filter((product) => {
+    const matchesName = product.name.toLowerCase().includes(query);
+    const matchesKeyword = product.keywords.some((keyword) =>
+      keyword.toLowerCase().includes(query)
+    );
+
+    return matchesName || matchesKeyword;
+  });
+
+  // Keep the search text in the search bar.
+  document.querySelector('.search-bar').value = searchQuery;
+}
 
 let productsHTML = '';
 
-products.forEach((product) => {
-  productsHTML  += `
+filteredProducts.forEach((product) => {
+  productsHTML += `
     <div class="product-container">
           <div class="product-image-container">
             <img
@@ -28,7 +52,7 @@ products.forEach((product) => {
           <div class="product-price">$${(product.priceCents / 100).toFixed(2)}</div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class="js-quantity-selector-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -44,36 +68,70 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart-${product.id}">
             <img src="images/icons/checkmark.png" />
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary  js-add-to-cart" 
+          <button class="add-to-cart-button button-primary js-add-to-cart"
           data-product-id="${product.id}">Add to Cart</button>
         </div>
   `;
 });
 
+if (filteredProducts.length === 0) {
+  productsHTML = `
+    <div class="no-results-message">
+      No products matched your search for "${searchQuery}".
+      <a class="link-primary" href="amazon.html">Show all products</a>
+    </div>
+  `;
+}
+
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-function updateCartQuantity () {
-let cartQuantity = 0;
+function updateCartQuantity() {
+  let cartQuantity = 0;
 
   cart.forEach((cartItem) => {
-   cartQuantity += cartItem.quantity;
+    cartQuantity += cartItem.quantity;
   });
 
-  document.querySelector('.js-cart-quantity') .innerHTML = cartQuantity;
+  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+}
 
+// Remembers the timeout for each product's "Added" message,
+// so quickly clicking twice doesn't hide the message too early.
+const addedMessageTimeouts = {};
+
+function showAddedMessage(productId) {
+  const message = document.querySelector(`.js-added-to-cart-${productId}`);
+  message.style.opacity = 1;
+
+  const previousTimeout = addedMessageTimeouts[productId];
+  if (previousTimeout) {
+    clearTimeout(previousTimeout);
+  }
+
+  addedMessageTimeouts[productId] = setTimeout(() => {
+    message.style.opacity = 0;
+  }, 2000);
 }
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-button.addEventListener('click', () => {
-   
-  const productId = button.dataset.productId;
+  button.addEventListener('click', () => {
+    const productId = button.dataset.productId;
 
- addToCart(productId);
- updateCartQuantity();
+    const quantitySelector = document.querySelector(
+      `.js-quantity-selector-${productId}`
+    );
+    const quantity = Number(quantitySelector.value);
+
+    addToCart(productId, quantity);
+    updateCartQuantity();
+    showAddedMessage(productId);
   });
-  });
+});
+
+updateCartQuantity();
+setupSearch();

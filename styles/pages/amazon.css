@@ -154,3 +154,9 @@
   padding: 8px;
   border-radius: 50px;
 }
+
+.no-results-message {
+  font-size: 17px;
+  margin-top: 30px;
+  padding: 0 20px;
+}
