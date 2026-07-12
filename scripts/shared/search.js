@@ -10,8 +10,8 @@ export function setupSearch() {
     const query = searchBar.value.trim();
 
     window.location.href = query
-      ? `amazon.html?search=${encodeURIComponent(query)}`
-      : 'amazon.html';
+      ? `index.html?search=${encodeURIComponent(query)}`
+      : 'index.html';
   }
 
   searchButton.addEventListener('click', search);

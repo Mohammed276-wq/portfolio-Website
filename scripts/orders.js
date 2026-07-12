@@ -78,7 +78,7 @@ function renderOrders() {
     document.querySelector('.js-orders-grid').innerHTML = `
       <div class="no-orders-message">
         You have no orders yet.
-        <a class="link-primary" href="amazon.html">Start shopping</a>
+        <a class="link-primary" href="index.html">Start shopping</a>
         and place your first order!
       </div>
     `;
