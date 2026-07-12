@@ -1,5 +1,6 @@
-import {cart, removeFromCart, updateQuantity, updateDeliveryOption}
+import {cart, removeFromCart, updateQuantity, updateDeliveryOption, resetCart}
   from '../data/cart.js';
+import {addOrder} from '../data/orders.js';
 import {products} from '../data/products.js';
 import {deliveryOptions, getDeliveryOption, getDeliveryDateString}
   from '../data/deliveryOptions.js';
@@ -241,10 +242,43 @@ function renderPaymentSummary() {
       </div>
     </div>
 
-    <button class="place-order-button button-primary">
+    <button class="place-order-button button-primary js-place-order">
       Place your order
     </button>
   `;
+
+  document.querySelector('.js-place-order')
+    .addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Your cart is empty. Add some products first!');
+        return;
+      }
+
+      const orderProducts = [];
+
+      cart.forEach((cartItem) => {
+        const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
+        const msPerDay = 1000 * 60 * 60 * 24;
+
+        orderProducts.push({
+          productId: cartItem.productId,
+          quantity: cartItem.quantity,
+          estimatedDeliveryTimeMs:
+            Date.now() + deliveryOption.deliveryDays * msPerDay
+        });
+      });
+
+      addOrder({
+        id: crypto.randomUUID(),
+        orderTimeMs: Date.now(),
+        totalCostCents: totalCents,
+        products: orderProducts
+      });
+
+      resetCart();
+
+      window.location.href = 'orders.html';
+    });
 }
 
 renderOrderSummary();

@@ -60,6 +60,11 @@ export function removeFromCart(productId) {
   saveToStorage();
 }
 
+export function resetCart() {
+  cart = [];
+  saveToStorage();
+}
+
 export function updateQuantity(productId, newQuantity) {
   cart.forEach((cartItem) => {
     if (cartItem.productId === productId) {
